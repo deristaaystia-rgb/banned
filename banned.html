@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA PANEL</title>
+
+<style>
+body{
+margin:0;
+background:#050505;
+font-family:Arial;
+color:white;
+}
+
+/* profile */
+.profile{
+text-align:center;
+padding:20px 15px 10px;
+}
+
+.avatar{
+width:90px;
+height:90px;
+border-radius:50%;
+margin:auto;
+border:2px solid #ff2e2e;
+overflow:hidden;
+box-shadow:0 0 20px rgba(255,0,0,0.3);
+}
+
+.avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.name{
+margin-top:10px;
+font-size:18px;
+}
+
+.role{
+font-size:12px;
+color:#ff4d4d;
+margin-top:5px;
+}
+
+/* anime banner */
+.banner{
+margin:10px;
+height:160px;
+border-radius:12px;
+overflow:hidden;
+border:1px solid #ff2e2e33;
+}
+
+.banner video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* container */
+.container{
+max-width:380px;
+margin:auto;
+padding:10px;
+}
+
+/* tabs */
+.tabs{
+display:flex;
+margin-bottom:10px;
+}
+
+.tab{
+flex:1;
+padding:12px;
+background:#0b0b0b;
+text-align:center;
+cursor:pointer;
+border-right:1px solid #000;
+}
+
+.active{
+background:#111;
+color:#ff3b3b;
+}
+
+/* box */
+.box{
+background:#0c0c0c;
+border:1px solid #ff2e2e33;
+padding:14px;
+border-radius:12px;
+margin-bottom:10px;
+box-shadow:0 0 10px rgba(255,0,0,0.08);
+}
+
+input,select{
+width:100%;
+background:none;
+border:none;
+color:white;
+outline:none;
+}
+
+/* button */
+.button{
+background:#111;
+border:1px solid #ff2e2e;
+padding:14px;
+text-align:center;
+border-radius:12px;
+cursor:pointer;
+color:#ff3b3b;
+margin-top:10px;
+}
+
+/* loading */
+.loading{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.spinner{
+width:60px;
+height:60px;
+border:4px solid #111;
+border-top:4px solid #ff2e2e;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg);}
+}
+
+/* success */
+.success{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#0b0b0b;
+padding:25px;
+border-radius:15px;
+border:1px solid #ff2e2e;
+display:none;
+text-align:center;
+z-index:1000;
+}
+
+.check{
+font-size:35px;
+color:#ff2e2e;
+margin-bottom:8px;
+}
+
+.hidden{
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PROFILE -->
+<div class="profile">
+<div class="avatar">
+<img src="dio2.png">
+</div>
+<div class="name">BANNED & UNBANNED WHATSAPP</div>
+<div class="role">PANEL AGUARD</div>
+</div>
+
+<!-- ANIME -->
+<div class="banner">
+<video autoplay muted loop>
+<source src="dio3.mp4" type="video/mp4">
+</video>
+</div>
+
+<!-- LOADING -->
+<div class="loading" id="loading">
+<div class="spinner"></div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success" id="success">
+<div class="check">✓</div>
+<div id="text">SUCCESS</div>
+</div>
+
+<div class="container">
+
+<div class="tabs">
+<div class="tab active" onclick="showTab('ban')">BANNED</div>
+<div class="tab" onclick="showTab('unban')">UNBANNED</div>
+</div>
+
+<!-- BAN -->
+<div id="ban">
+<div class="box">
+<input type="text" id="banNomor" placeholder="Nomor target">
+</div>
+
+<div class="box">
+<select>
+<option>Spam Report</option>
+<option>Killed Report</option>
+<option>Attack Report</option>
+</select>
+</div>
+
+<div class="button" onclick="ban()">START BANNED</div>
+</div>
+
+<!-- UNBAN -->
+<div id="unban" class="hidden">
+<div class="box">
+<input type="text" id="unbanNomor" placeholder="Nomor target">
+</div>
+
+<div class="box">
+<select>
+<option>Kenon Tinjau</option>
+<option>Perma Hard</option>
+<option>Perma Batu</option>
+</select>
+</div>
+
+<div class="button" onclick="unban()">START UNBANNED</div>
+</div>
+
+</div>
+
+<script>
+
+function showTab(tab){
+document.getElementById("ban").classList.add("hidden");
+document.getElementById("unban").classList.add("hidden");
+document.getElementById(tab).classList.remove("hidden");
+
+let tabs=document.querySelectorAll(".tab");
+tabs.forEach(t=>t.classList.remove("active"));
+event.target.classList.add("active");
+}
+
+function showLoading(){
+document.getElementById("loading").style.display="flex";
+}
+
+function hideLoading(){
+document.getElementById("loading").style.display="none";
+}
+
+function showSuccess(text){
+let box=document.getElementById("success");
+document.getElementById("text").innerHTML=text;
+box.style.display="block";
+
+setTimeout(()=>{
+box.style.display="none";
+},1800);
+}
+
+function ban(){
+let nomor=document.getElementById("banNomor").value;
+if(nomor=="") return;
+
+showLoading();
+
+setTimeout(()=>{
+hideLoading();
+showSuccess("BANNED SUCCESS");
+},2000);
+}
+
+function unban(){
+let nomor=document.getElementById("unbanNomor").value;
+if(nomor=="") return;
+
+showLoading();
+
+setTimeout(()=>{
+hideLoading();
+showSuccess("UNBANNED SUCCESS");
+},2000);
+}
+
+</script>
+
+</body>
+</html>
